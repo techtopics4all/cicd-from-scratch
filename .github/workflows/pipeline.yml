@@ -7,6 +7,9 @@ on:
 permissions:
   contents: read
 
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -23,3 +26,14 @@ jobs:
       - run: npm run lint
       - run: npm test
 
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the image
+        run: docker build --build-arg APP_VERSION=${{ github.sha }} -t $IMAGE:${{ github.sha }} .
+      - name: Smoke test the image
+        run: |
+          docker run -d --name api -p 3000:3000 -e API_KEY=ci-test-key $IMAGE:${{ github.sha }}
+          ./scripts/smoke-test.sh http://localhost:3000 ci-test-key
