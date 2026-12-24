@@ -12,9 +12,9 @@ export function createApp({ apiKey, version }) {
   });
 
   app.get("/notes", (req, res) => {
-    const search = req.query.search;
+    const search = req.query.search?.toLowerCase();
     if (search) {
-      return res.json(notes.filter((n) => n.text.includes(search)));
+      return res.json(notes.filter((n) => n.text.toLowerCase().includes(search)));
     }
     res.json(notes);
   });
