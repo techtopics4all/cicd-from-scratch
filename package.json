@@ -1,0 +1,20 @@
+{
+  "name": "notes-api",
+  "version": "1.0.0",
+  "description": "A small Notes API used to learn CI/CD with GitHub Actions and Docker",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
+}
