@@ -12,6 +12,10 @@ export function createApp({ apiKey, version }) {
   });
 
   app.get("/notes", (req, res) => {
+    const search = req.query.search;
+    if (search) {
+      return res.json(notes.filter((n) => n.text.includes(search)));
+    }
     res.json(notes);
   });
 

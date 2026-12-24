@@ -45,6 +45,16 @@ test("POST /notes with empty text is a 400", async () => {
   assert.equal(res.status, 400);
 });
 
+test("GET /notes?search= ignores upper and lower case", async () => {
+  await fetch(`${base}/notes`, {
+    method: "POST", headers: auth, body: JSON.stringify({ text: "Call the dentist" }),
+  });
+  const res = await fetch(`${base}/notes?search=DENTIST`);
+  const found = await res.json();
+  assert.equal(found.length, 1);
+  assert.equal(found[0].text, "Call the dentist");
+});
+
 test("GET /notes/:id returns 404 for a missing note", async () => {
   const res = await fetch(`${base}/notes/999`);
   assert.equal(res.status, 404);
